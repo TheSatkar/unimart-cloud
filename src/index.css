@@ -1,0 +1,460 @@
+/* Global responsive foundations, semantic design tokens, and root styles for UniMart */
+:root {
+  /* Safe-area & touch targets */
+  --unimart-safe-top: env(safe-area-inset-top, 0px);
+  --unimart-safe-right: env(safe-area-inset-right, 0px);
+  --unimart-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --unimart-safe-left: env(safe-area-inset-left, 0px);
+  --unimart-mobile-nav-height: 68px;
+  --unimart-touch-min: 44px;
+
+  /* Brand & semantic palette (light mode) */
+  --unimart-brand: #70182c;
+  --unimart-brand-hover: #5c1223;
+  --unimart-brand-pressed: #4e0f1e;
+  --unimart-bg-page: #fafbfc;
+  --unimart-bg-surface: #ffffff;
+  --unimart-bg-subtle: #f3f5f8;
+  --unimart-border-subtle: #e3e7ee;
+  --unimart-border-strong: #cbd5e1;
+  --unimart-text-primary: #181b20;
+  --unimart-text-secondary: #475569;
+  --unimart-text-muted: #646b79;
+  --unimart-focus-ring: rgba(112, 24, 44, 0.22);
+
+  /* Status tokens */
+  --unimart-success: #15803d;
+  --unimart-success-bg: #dcfce7;
+  --unimart-warning: #b45309;
+  --unimart-warning-bg: #fef3c7;
+  --unimart-danger: #dc2626;
+  --unimart-danger-bg: #fee2e2;
+
+  /* Radius, shadow & motion scale */
+  --unimart-radius-sm: 8px;
+  --unimart-radius-md: 12px;
+  --unimart-radius-lg: 18px;
+  --unimart-radius-xl: 22px;
+  --unimart-shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+  --unimart-shadow-md: 0 10px 28px rgba(15, 23, 42, 0.08);
+  --unimart-shadow-lg: 0 20px 48px rgba(15, 23, 42, 0.14);
+  --unimart-dur-fast: 150ms;
+  --unimart-dur-base: 220ms;
+  --unimart-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme="dark"] {
+  --unimart-brand: #e11d48;
+  --unimart-brand-hover: #f43f5e;
+  --unimart-brand-pressed: #be123c;
+  --unimart-bg-page: #0b0e14;
+  --unimart-bg-surface: #14171d;
+  --unimart-bg-subtle: rgba(255, 255, 255, 0.06);
+  --unimart-border-subtle: rgba(255, 255, 255, 0.1);
+  --unimart-border-strong: rgba(255, 255, 255, 0.2);
+  --unimart-text-primary: #f8fafc;
+  --unimart-text-secondary: #cbd5e1;
+  --unimart-text-muted: #94a3b8;
+  --unimart-focus-ring: rgba(225, 29, 72, 0.32);
+
+  --unimart-success: #4ade80;
+  --unimart-success-bg: rgba(34, 197, 94, 0.16);
+  --unimart-warning: #fbbf24;
+  --unimart-warning-bg: rgba(245, 158, 11, 0.16);
+  --unimart-danger: #f87171;
+  --unimart-danger-bg: rgba(239, 68, 68, 0.16);
+
+  --unimart-shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.3);
+  --unimart-shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --unimart-shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.65);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  -webkit-tap-highlight-color: rgba(112, 24, 44, 0.12);
+}
+
+img,
+svg,
+video {
+  max-width: 100%;
+}
+
+/* Bound Material Symbols icon box to 1em to avoid ligature-text expansion before font load */
+.material-symbols-outlined {
+  width: 1em;
+  height: 1em;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  line-height: 1;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.material-symbols-outlined.d-block {
+  margin-inline: auto;
+}
+
+/* Accessible focus indicator */
+:focus-visible {
+  outline: 2px solid var(--unimart-brand, #70182c);
+  outline-offset: 2px;
+}
+
+/* Shared toast entrance & skeleton loading shimmer */
+@keyframes unimartToastIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.unimart-admin-toast {
+  animation: unimartToastIn var(--unimart-dur-base) var(--unimart-ease-out);
+}
+
+@keyframes unimartShimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.unimart-skeleton-card {
+  background: var(--unimart-bg-surface);
+  border: 1px solid var(--unimart-border-subtle);
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.unimart-skeleton-block {
+  background: linear-gradient(90deg, rgba(148, 163, 184, 0.14) 25%, rgba(148, 163, 184, 0.26) 50%, rgba(148, 163, 184, 0.14) 75%);
+  background-size: 200% 100%;
+  animation: unimartShimmer 1.4s infinite linear;
+  border-radius: 8px;
+}
+
+.unimart-skeleton-img {
+  height: 175px;
+  border-radius: 0;
+}
+
+@media (max-width: 767px) {
+  .unimart-skeleton-img {
+    height: 140px;
+  }
+}
+
+html, body, .unimart-dashboard-wrap, .unimart-dash-nav, .unimart-subnav, .unimart-spotlight-card, .unimart-card-resting, .unimart-app-shell, .unimart-navbar {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+/* Hide scrollbars only on horizontal pill/carousel tracks where needed, preserving accessible page scrollbars */
+.unimart-cat-pills,
+.unimart-hero-grid {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.unimart-cat-pills::-webkit-scrollbar,
+.unimart-hero-grid::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* Flex truncation helper (Bootstrap 5 does not ship min-w-0) */
+.min-w-0 {
+  min-width: 0 !important;
+}
+
+/* Respect user reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ================= UNIMART PAGINATION STYLES (25 ITEMS PER PAGE) ================= */
+.unimart-pagination-container {
+  border-top: 1px solid #e2e8f0;
+  margin-top: 1.5rem;
+  width: 100%;
+}
+
+.unimart-page-nav-btn {
+  border-radius: 50rem;
+  padding: 0.38rem 0.95rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #475569;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  user-select: none;
+}
+
+.unimart-page-nav-btn:hover:not(:disabled) {
+  background: #f1f5f9;
+  color: #1e293b;
+  border-color: #cbd5e1;
+}
+
+.unimart-page-nav-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.unimart-page-number-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #475569;
+  font-size: 0.82rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.unimart-page-number-btn:hover:not(.active) {
+  background: #f1f5f9;
+  color: #1e293b;
+}
+
+.unimart-page-number-btn.active {
+  background: #70182c;
+  color: #ffffff;
+  border-color: #70182c;
+  box-shadow: 0 2px 8px rgba(112, 24, 44, 0.25);
+  font-weight: 700;
+}
+
+/* Dark Mode Pagination */
+[data-theme="dark"] .unimart-pagination-container {
+  border-top-color: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="dark"] .unimart-page-nav-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #e2e8f0;
+}
+
+[data-theme="dark"] .unimart-page-nav-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+[data-theme="dark"] .unimart-page-number-btn {
+  color: #cbd5e1;
+}
+
+[data-theme="dark"] .unimart-page-number-btn:hover:not(.active) {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .unimart-page-number-btn.active {
+  background: #dc2626;
+  color: #ffffff;
+  border-color: #dc2626;
+  box-shadow: 0 2px 10px rgba(220, 38, 38, 0.4);
+}
+
+[data-theme="dark"] .unimart-pagination-info {
+  color: #94a3b8 !important;
+}
+
+[data-theme="dark"] .unimart-pagination-info .text-body {
+  color: #f1f5f9 !important;
+}
+
+/* Global Campus Information Modal */
+.unimart-info-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.56);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1080;
+  padding: 1.25rem;
+}
+
+.unimart-info-modal-box {
+  width: 100%;
+  max-width: 520px;
+  background: var(--unimart-bg-surface);
+  color: var(--unimart-text-primary);
+  border-radius: 24px;
+  border: 1px solid var(--unimart-border-subtle);
+  box-shadow: var(--unimart-shadow-lg);
+  padding: 1.5rem;
+  position: relative;
+  max-height: 88dvh;
+  overflow-y: auto;
+}
+
+.unimart-info-modal-overlay .unimart-close-btn {
+  background: var(--unimart-bg-subtle);
+  border: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--unimart-text-secondary);
+}
+
+.unimart-info-modal-overlay .unimart-close-btn:hover {
+  background: var(--unimart-border-subtle);
+  color: var(--unimart-text-primary);
+}
+
+[data-theme="dark"] .unimart-info-modal-box .border-bottom {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+@media (max-width: 575.98px) {
+  .unimart-info-modal-overlay {
+    padding: 0.75rem;
+  }
+  .unimart-info-modal-box {
+    border-radius: 20px;
+    padding: 1.2rem;
+  }
+}
+
+/* Skip to main content link */
+.unimart-skip-link {
+  position: fixed;
+  top: -120px;
+  left: 16px;
+  z-index: 2000;
+  padding: 10px 18px;
+  border-radius: 10px;
+  background: #70182c;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.875rem;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.28);
+  transition: top 140ms ease;
+}
+
+.unimart-skip-link:focus,
+.unimart-skip-link:focus-visible {
+  top: 14px;
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+  color: #ffffff;
+}
+
+/* Ensure contrast on Login page "Continue browsing marketplace" button in dark mode without modifying owner LoginPage.css */
+[data-theme="dark"] .unimart-skip-btn {
+  color: #e2e8f0 !important;
+  border-color: rgba(226, 232, 240, 0.35) !important;
+}
+
+[data-theme="dark"] .unimart-skip-btn:hover {
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.55) !important;
+}
+
+/* Public Demo Showcase notice banner (light, dark, and narrow mobile safe) */
+.unimart-demo-showcase-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 14px;
+  background: #fdf4f5;
+  border-bottom: 1px solid rgba(112, 24, 44, 0.16);
+  color: #5b1123;
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.unimart-demo-showcase-banner.is-compact {
+  border-radius: 10px;
+  border: 1px solid rgba(112, 24, 44, 0.18);
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  text-align: left;
+  justify-content: flex-start;
+  font-size: 0.75rem;
+}
+
+.unimart-demo-showcase-icon {
+  font-size: 16px;
+  flex-shrink: 0;
+  color: #70182c;
+}
+
+.unimart-demo-showcase-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+[data-theme="dark"] .unimart-demo-showcase-banner {
+  background: #24151c;
+  border-color: rgba(248, 113, 152, 0.24);
+  color: #f8dce3;
+}
+
+[data-theme="dark"] .unimart-demo-showcase-icon {
+  color: #fb7185;
+}
+
+@media (max-width: 575px) {
+  .unimart-demo-showcase-banner {
+    padding: 6px 10px;
+    font-size: 0.72rem;
+    text-align: left;
+    justify-content: flex-start;
+  }
+}
