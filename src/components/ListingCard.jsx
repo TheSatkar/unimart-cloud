@@ -207,7 +207,7 @@ const ListingCard = memo(function ListingCard({
             <h6 className="unimart-card-title" title={item.title}>
               <Link
                 to={detailUrl}
-                state={{ from: currentBrowseRoute }}
+                state={{ from: currentBrowseRoute, backgroundLocation: location }}
                 className="unimart-card-title-link"
                 onClick={(e) => {
                   if (onOpenListing) {
@@ -251,6 +251,18 @@ const ListingCard = memo(function ListingCard({
                 {hasDiscount && discountPct > 0 && (
                   <span className="unimart-discount-tag">{discountPct}% OFF</span>
                 )}
+                {catalogTab === 'saved' && item.priceDrop && Number(item.priceDrop.amountSaved) > 0 && (
+                  <span
+                    className="badge rounded-pill bg-success-subtle text-success-emphasis d-inline-flex align-items-center gap-1"
+                    style={{ fontSize: '0.68rem' }}
+                    title={`Previously ₹${Number(item.priceDrop.previousPrice).toLocaleString('en-IN')}`}
+                  >
+                    <span className="material-symbols-outlined" style={{ fontSize: '13px' }}>trending_down</span>
+                    <span>
+                      Dropped ₹{Number(item.priceDrop.amountSaved).toLocaleString('en-IN')} ({item.priceDrop.pctSaved}%)
+                    </span>
+                  </span>
+                )}
                 {item.isNegotiable && (
                   <span className="badge bg-light text-dark border ms-1" style={{ fontSize: '0.65rem' }}>
                     Negotiable
@@ -260,7 +272,11 @@ const ListingCard = memo(function ListingCard({
 
               {/* Only inside "My Listings" tab, show Mark as Sold, Edit, and Delete */}
               {catalogTab === 'my' && isListingOwner(user, item) ? (
-                <div className="d-flex align-items-center gap-1 unimart-my-card-actions">
+                <div className="d-flex flex-column align-items-end gap-1">
+                  <div className="text-muted" style={{ fontSize: '0.68rem' }}>
+                    {Number(item.viewCount || 0)} views · {Number(item.wishlistCount || 0)} saves · {Number(item.enquiryCount || 0)} enquiries
+                  </div>
+                  <div className="d-flex align-items-center gap-1 unimart-my-card-actions">
                   {(item.status === 'approved' || item.status === 'sold') && (
                     <button
                       type="button"
@@ -292,6 +308,7 @@ const ListingCard = memo(function ListingCard({
                   >
                     <span className="material-symbols-outlined" style={{ fontSize: '17px' }}>delete</span>
                   </button>
+                  </div>
                 </div>
               ) : (
                 <button 
@@ -327,7 +344,7 @@ const ListingCard = memo(function ListingCard({
           <h6 className="unimart-expanded-title" title={item.title}>
             <Link
               to={detailUrl}
-              state={{ from: currentBrowseRoute }}
+              state={{ from: currentBrowseRoute, backgroundLocation: location }}
               className="unimart-card-title-link"
               onClick={(e) => {
                 if (onOpenListing) {
